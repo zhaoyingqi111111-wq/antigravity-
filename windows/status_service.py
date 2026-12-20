@@ -6,6 +6,7 @@ import platform
 import re
 import shutil
 import subprocess
+import tempfile
 import threading
 from datetime import datetime, timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -311,12 +312,13 @@ def perform_cli_probe(started):
                 '若服务请求成功，只回复 OK。'
             )
             try:
-                completed = subprocess.run(
-                    [executable, '-p', prompt, '--model', CLI_MODEL,
-                     '--no-server', '--sandbox', '--mode', 'plan'],
-                    cwd='/tmp', stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                    text=True, timeout=45, check=False,
-                )
+                with tempfile.TemporaryDirectory(prefix='antigravity-probe-') as workspace:
+                    completed = subprocess.run(
+                        [executable, '-p', prompt, '--model', CLI_MODEL,
+                         '--no-server', '--sandbox', '--mode', 'plan'],
+                        cwd=workspace, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                        text=True, errors='replace', timeout=45, check=False,
+                    )
                 output = completed.stdout or ''
                 if CLI_REGION_BLOCKED.search(output):
                     result = {
