@@ -31,7 +31,7 @@ windows/
 ## macOS
 
 1. 进入 `macos` 文件夹。
-2. 双击 `start.command`。
+2. 在该文件夹打开终端，运行 `zsh ./start.command`，并保持终端窗口打开。
 3. 在浏览器中打开 `monitor.html`。
 4. 点击“运行 CLI 实测”。
 
@@ -47,7 +47,7 @@ Windows 版本会在 `%APPDATA%` 和 `%LOCALAPPDATA%` 下查找 Antigravity 的 
 
 ## 隐私与安全扫描
 
-仓库不包含日志、缓存、账号配置或认证凭据。页面只请求公开的 IP 和 GeoIP 服务，状态服务只返回地区匹配结果和错误类别。
+运行工具无需填写 API key。页面请求公开的 IP 和 GeoIP 服务，状态服务在本机读取 Antigravity 日志，仅返回地区匹配结果和错误类别。点击“运行 CLI 实测”会通过现有的 `agy` 登录会话发送一条固定的测试提示。
 
 ## 要求
 
